@@ -1,0 +1,42 @@
+{
+  "type": "page",
+  "title": "Fire door B2",
+  "version": "1.0.0",
+  "state": { "initial": { "f": { "status": "waiting for the controller", "held": false, "panel": "", "log": [], "source": "" } } },
+  "onInit": { "type": "resource", "action": "subscribe", "uri": "school://fire-door-b2", "binding": "f" },
+  "content": {
+    "type": "center",
+    "child": {
+      "type": "linear", "direction": "vertical", "alignment": "center", "spacing": 12,
+      "children": [
+        { "type": "text", "text": "WILLOWBROOK PRIMARY · CORRIDOR B2 FIRE DOOR",
+          "style": { "fontSize": 13, "color": "#64748b", "letterSpacing": 2.0 } },
+        { "type": "text", "text": "{{f.status}}",
+          "style": { "fontSize": 30, "fontWeight": "bold", "color": "{{f.held ? theme.color.error : theme.color.primary}}" } },
+        { "type": "text", "text": "{{f.panel}}", "style": { "fontSize": 18, "color": "#475569" } },
+        { "type": "linear", "direction": "horizontal", "spacing": 10, "children": [
+          { "type": "button", "label": "Hold door open",
+            "onTap": { "type": "tool", "tool": "door.hold", "params": {} } },
+          { "type": "button", "label": "Release door",
+            "onTap": { "type": "tool", "tool": "door.release", "params": {} } }
+        ] },
+        { "type": "linear", "direction": "horizontal", "spacing": 10, "children": [
+          { "type": "button", "label": "Stand-in: fire alarm",
+            "onTap": { "type": "tool", "tool": "door.alarm", "params": {} } },
+          { "type": "button", "label": "Stand-in: alarm reset",
+            "onTap": { "type": "tool", "tool": "door.reset", "params": {} } },
+          { "type": "button", "label": "Stand-in: panel signal lost",
+            "onTap": { "type": "tool", "tool": "door.lost", "params": {} } },
+          { "type": "button", "label": "Stand-in: panel signal back",
+            "onTap": { "type": "tool", "tool": "door.back", "params": {} } }
+        ] },
+        { "type": "box", "width": 620,
+          "child": { "type": "list", "items": "{{f.log}}", "shrinkWrap": true, "spacing": 4,
+            "itemTemplate": { "type": "text", "text": "{{item.line}}", "style": { "fontSize": 14, "color": "#475569" } } } },
+        { "type": "text", "text": "The controller lets the door go on an alarm or a silent panel, and holds it again only when both are normal",
+          "style": { "fontSize": 13, "color": "#64748b" } },
+        { "type": "text", "text": "{{f.source}}", "style": { "fontSize": 13, "color": "#64748b" } }
+      ]
+    }
+  }
+}

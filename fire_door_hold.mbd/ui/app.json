@@ -1,0 +1,9 @@
+{
+  "type": "application",
+  "title": "Fire Door Hold",
+  "version": "1.0.0",
+  "initialRoute": "/",
+  "routes": {
+    "/": "ui://pages/door"
+  }
+}
